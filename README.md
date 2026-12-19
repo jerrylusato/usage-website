@@ -67,7 +67,9 @@ The website also documents the reusable `jerrylusato/tap` Homebrew cask installa
 upgrade commands. Cask maintenance lives in `jerrylusato/homebrew-tap`, separate from
 the website and the app; the same first-launch approval requirement applies.
 Mac downloads are universal ad-hoc signed DMGs, explicitly labeled as not notarized by
-Apple with manual approval instructions. Developer ID notarized releases remain supported
+Apple with manual approval instructions. The Mac download links to [first-open help](https://usage.jerrylusato.com/#mac-first-open).
+Keep this guidance specific to the Apple verification warning. Never recommend overriding
+a malware or damaged-app warning. Developer ID notarized releases remain supported
 and are labeled using validated manifest metadata. Fallback versions are Android 1.2.0 (4) and Mac 1.1.0 (2). Change these
 fallback values and the matching static HTML when the minimum supported source baseline changes.
 Drafts and prereleases do not become the stable download. Publish fixes as new versions;
