@@ -10,6 +10,10 @@ The favicon and wordmark use `public/mark.svg`. The download rows use the approv
 `phone-usage.svg` and `mac-usage.svg` artwork to match each platform. The palette in
 `public/style.css` uses forest (#074638) for text and primary actions, mint (#79E6C4)
 for accents on forest, ivory (#FFFAF0) for the page, and teal (#168267) for charts.
+All pages follow the browser’s system appearance through `prefers-color-scheme`.
+Dark mode uses deep green (#0B1C18), ivory text and mint actions and charts.
+The site stores no theme preference. Check both modes on the homepage, privacy
+page and 404 page, including switching while the page is open.
 
 ## Local verification and deployment
 
