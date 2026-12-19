@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { loadRelease, validateRelease } from "../src/worker.js";
+import { createHash } from 'node:crypto';
+import { serveAppcast, loadRelease, validateRelease } from "../src/worker.js";
 
 function fixture(app = "phone") {
   const version = app === "phone" ? "1.1.1" : "1.0.0";
@@ -82,4 +83,38 @@ test("Mac signing status is explicit and consistent", () => {
     Object.assign(manifest, { signing, notarized });
     assert.equal(validateRelease("mac", release, manifest), null);
   }
+});
+
+test("bounded plain release notes, with backwards compatible fallback", () => {
+  const { release, manifest } = fixture();
+  for (const notes of [undefined, 42, "a".repeat(4097), "Update details"]) {
+    manifest.notes = notes;
+    assert.equal(validateRelease("phone", release, manifest).notes, notes === "Update details" ? notes : "");
+  }
+});
+
+test("only the owned, intact appcast can reach Sparkle", async () => {
+  const { release, manifest } = fixture("mac");
+  const xml = Buffer.from("<?xml version=\"1.0\"?>\n<rss/>\n");
+  const sha256 = createHash("sha256").update(xml).digest("hex");
+  const url = release.assets[2].browser_download_url.replace("release-manifest.json", "appcast.xml");
+  manifest.appcast = { sha256, size: xml.length };
+  const asset = { name: "appcast.xml", browser_download_url: url, size: xml.length, digest: "sha256:" + sha256 };
+  const mac = () => ({ ...validateRelease("mac", release, manifest), available: true });
+  assert.equal((await serveAppcast(mac())).status, 503);
+  release.assets.push(asset);
+  const result = await serveAppcast(mac(), async target => {
+    assert.equal(target, url);
+    return new Response(xml);
+  });
+  assert.equal(result.status, 200);
+  assert.match(result.headers.get("content-type"), /rss/);
+  assert.deepEqual(Buffer.from(await result.arrayBuffer()), xml);
+  assert.equal((await serveAppcast(mac(), async () => new Response(Buffer.alloc(xml.length)))).status, 503);
+  assert.equal((await serveAppcast(mac(), async () => { throw new Error("offline"); })).status, 503);
+  asset.browser_download_url = "https://example.com/appcast.xml";
+  assert.equal(mac().appcast, undefined);
+  asset.browser_download_url = url;
+  asset.digest = "sha256:" + "c".repeat(64);
+  assert.equal(mac().appcast, undefined);
 });
