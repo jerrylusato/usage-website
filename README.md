@@ -4,6 +4,13 @@ Public download and documentation site for Phone Usage and Mac Usage:
 https://usage.jerrylusato.com. MIT licensed, with static HTML/CSS/JS and a small
 Cloudflare Worker for public release discovery. No account, analytics, or app-data upload.
 
+## Usage identity
+
+The favicon and wordmark use `public/mark.svg`. The download rows use the approved
+`phone-usage.svg` and `mac-usage.svg` artwork to match each platform. The palette in
+`public/style.css` uses forest (#074638) for text and primary actions, mint (#79E6C4)
+for accents on forest, ivory (#FFFAF0) for the page, and teal (#168267) for charts.
+
 ## Local verification and deployment
 
 Requires Node 22+. Install locked dependencies, run tests and syntax checks, then deploy:
@@ -46,7 +53,7 @@ Packages must include `SHA256SUMS`. GitHub's asset digest is checked when suppli
 Metadata is cached for five minutes at the edge. The browser only queries this same-origin API
 and uses `cache: "no-store"` to bypass its own cache; Cloudflare zone browser TTL settings
 otherwise extend the response lifetime and can retain source links after publication.
-The static Mac button links to the verified published v1.0.0 baseline, so downloads remain
+The static buttons link to the first verified builds with in-app updates, so downloads remain
 available when JavaScript or metadata discovery is unavailable. Source links remain visible.
 The API upgrades the button to newer validated releases. No nonexistent binary is advertised.
 
@@ -57,8 +64,7 @@ upgrade commands. Cask maintenance lives in `jerrylusato/homebrew-tap`, separate
 the website and the app; the same first-launch approval requirement applies.
 Mac downloads are universal ad-hoc signed DMGs, explicitly labeled as not notarized by
 Apple with manual approval instructions. Developer ID notarized releases remain supported
-and are labeled using validated manifest metadata. Versions in source-only
-fallback copy reflect the initial baselines: Android 1.1.1 (3), Mac 1.0.0 (1). Change these
+and are labeled using validated manifest metadata. Fallback versions are Android 1.2.0 (4) and Mac 1.1.0 (2). Change these
 fallback values and the matching static HTML when the minimum supported source baseline changes.
 Drafts and prereleases do not become the stable download. Publish fixes as new versions;
 never move release tags or replace existing assets.

@@ -57,7 +57,7 @@ test("GitHub outages and missing releases preserve source links", async () => {
   for (const request of [async () => new Response(null, { status: 404 }), async () => { throw new Error("offline"); }]) {
     const result = await loadRelease("phone", request);
     assert.equal(result.available, false);
-    assert.equal(result.version, "1.1.1");
+    assert.equal(result.version, "1.2.0");
     assert.equal(result.source, "https://github.com/jerrylusato/phone-usage-tracker");
   }
 });

@@ -1,6 +1,6 @@
 const APPS = {
-  phone: { repository: "phone-usage-tracker", version: "1.1.1", build: 3 },
-  mac: { repository: "mac-usage-tracker", version: "1.0.0", build: 1 },
+  phone: { repository: "phone-usage-tracker", version: "1.2.0", build: 4 },
+  mac: { repository: "mac-usage-tracker", version: "1.1.0", build: 2 },
 };
 const OWNER = "jerrylusato";
 const HEADERS = {

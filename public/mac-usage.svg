@@ -1,0 +1,15 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="enamel" x1="0" y1="0" x2="0.25" y2="1">
+      <stop stop-color="#478d79"/><stop offset=".14" stop-color="#17614f"/><stop offset=".6" stop-color="#064939"/><stop offset="1" stop-color="#003a2c"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity=".45"/><stop offset=".2" stop-color="white" stop-opacity=".05"/><stop offset="1" stop-color="#001c14" stop-opacity=".25"/>
+    </linearGradient>
+    <path id="tile" d="M390 100H634C739 100 791 100 840 132C861 146 878 163 892 184C924 233 924 285 924 390V634C924 739 924 791 892 840C878 861 861 878 840 892C791 924 739 924 634 924H390C285 924 233 924 184 892C163 878 146 861 132 840C100 791 100 739 100 634V390C100 285 100 233 132 184C146 163 163 146 184 132C233 100 285 100 390 100Z"/>
+  </defs>
+  <use xlink:href="#tile" fill="url(#enamel)" stroke="url(#rim)" stroke-width="4"/>
+  <g transform="translate(512 512) scale(11.6) translate(-54 -54)">
+  <path fill="#fffaf0" d="M35 36a5 5 0 0 1 10 0v22.5a9 9 0 0 0 18 0v-9a5 5 0 0 1 10 0v9a19 19 0 0 1-38 0Z"/>
+  <path fill="#79e6c4" d="M50 48a4 4 0 0 1 8 0v11a4 4 0 0 1-8 0ZM63.5 37a4.5 4.5 0 1 1 9 0a4.5 4.5 0 1 1-9 0Z"/>
+  </g></svg>
