@@ -63,6 +63,28 @@ fallback values and the matching static HTML when the minimum supported source b
 Drafts and prereleases do not become the stable download. Publish fixes as new versions;
 never move release tags or replace existing assets.
 
+## In-app updates
+
+Deploy this Worker before Phone Usage 1.2.0 or Mac Usage 1.1.0. Existing installs require
+one manual upgrade. The apps check daily by default while running, with an off switch and
+manual checks in Settings. The website and downloads receive ordinary request metadata,
+never the tracked app history.
+
+- Android uses the `phone` entry in `GET /api/releases`. The optional plain text `notes`
+  field comes from the release manifest. Older manifests return empty notes. An
+  `available: false` response means discovery failed and cannot establish update status.
+- Mac Usage requests `GET /appcast.xml`. The latest stable Mac release must include an
+  `appcast.xml` asset and an `appcast` object with size and SHA-256 in its manifest.
+  The Worker checks the owned URL, size (up to 64 KiB), asset digest when present and
+  downloaded bytes. It preserves Sparkle’s signed XML exactly. The app verifies the
+  signature, bundle ID and DMG. No private signing key belongs in Cloudflare.
+- Both endpoints support GET and HEAD with separate five-minute cache entries. A missing
+  or invalid feed returns 503 without caching. The website still supports manual downloads
+  from older releases. Keep `/appcast.xml` in `assets.run_worker_first` in wrangler.jsonc.
+
+After publication compare the API build numbers and notes with the corresponding tags.
+Compare the SHA-256 of the served XML with the Mac manifest after the edge cache expires.
+
 ## Files
 
 - `public/index.html`, `style.css`, `site.js`: responsive landing page and download controls.
